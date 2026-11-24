@@ -2,6 +2,8 @@
 
 [Основной план](PHASE_0_PLAN.md)
 
+Этот документ сохраняет примеры архитектурного ревью. Для реализации используйте [OpenAPI](contracts/openapi.yaml), [схемы](contracts/schemas/wire.v1.schema.json) и [фикстуры](contracts/fixtures/) из Foundation.
+
 ## JSON Schema v1
 
 Для HTTP и валидации выбираем схемы из `$defs` по имени. `Pack`, `GuestRequest`, `Guest`, `SyncRequest`, `SyncReceipt` и `ApiError` описывают wire-форматы. `AIDraft` описывает внутренний черновик. Статусы `/healthz` и `/readyz` используют одно поле `status` со значениями из плана. Для отправки провайдеру схема черновика может быть приведена к поддерживаемому подмножеству JSON Schema с сохранением серверной валидации.

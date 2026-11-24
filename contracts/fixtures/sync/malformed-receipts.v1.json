@@ -1,0 +1,150 @@
+[
+  {
+    "name": "missing-id",
+    "request": {
+      "events": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "sequence": 1,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-01",
+          "selected_option_id": "o-b",
+          "hint_used": false
+        },
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "sequence": 2,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-02",
+          "selected_option_id": "o-a",
+          "hint_used": true
+        }
+      ]
+    },
+    "response": {
+      "acknowledgements": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "accepted"
+        }
+      ],
+      "last_sequence": 2
+    }
+  },
+  {
+    "name": "reordered-ids",
+    "request": {
+      "events": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "sequence": 1,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-01",
+          "selected_option_id": "o-b",
+          "hint_used": false
+        },
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "sequence": 2,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-02",
+          "selected_option_id": "o-a",
+          "hint_used": true
+        }
+      ]
+    },
+    "response": {
+      "acknowledgements": [
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "status": "duplicate"
+        },
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "duplicate"
+        }
+      ],
+      "last_sequence": 2
+    }
+  },
+  {
+    "name": "duplicated-id",
+    "request": {
+      "events": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "sequence": 1,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-01",
+          "selected_option_id": "o-b",
+          "hint_used": false
+        },
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "sequence": 2,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-02",
+          "selected_option_id": "o-a",
+          "hint_used": true
+        }
+      ]
+    },
+    "response": {
+      "acknowledgements": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "duplicate"
+        },
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "duplicate"
+        }
+      ],
+      "last_sequence": 2
+    }
+  },
+  {
+    "name": "last-sequence-below-request",
+    "request": {
+      "events": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "sequence": 1,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-01",
+          "selected_option_id": "o-b",
+          "hint_used": false
+        },
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "sequence": 2,
+          "pack_id": "reading-ru-demo",
+          "pack_version": 1,
+          "task_id": "d-02",
+          "selected_option_id": "o-a",
+          "hint_used": true
+        }
+      ]
+    },
+    "response": {
+      "acknowledgements": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "accepted"
+        },
+        {
+          "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+          "status": "accepted"
+        }
+      ],
+      "last_sequence": 1
+    }
+  }
+]

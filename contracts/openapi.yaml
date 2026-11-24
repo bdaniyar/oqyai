@@ -1,0 +1,210 @@
+openapi: 3.1.0
+info:
+  title: OqyAI
+  version: 1.0.0
+  description: |
+    Same-origin learning API for immutable lesson packs and one-guest sync.
+    See adaptive-engine.md for validation and synchronization invariants.
+servers:
+  - url: /
+paths:
+  /healthz:
+    get:
+      operationId: checkHealth
+      summary: Check that the HTTP process is alive
+      responses:
+        '200':
+          description: Process alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /readyz:
+    get:
+      operationId: checkReadiness
+      summary: Check the database and availability of the required published pack
+      responses:
+        '200':
+          description: Ready to serve demo traffic
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+  /api/v1/demo/pack:
+    get:
+      operationId: getDemoPack
+      summary: Get the currently published demo pack for a language
+      parameters:
+        - name: language
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Language'
+      responses:
+        '200':
+          description: Complete immutable pack version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pack'
+        '404':
+          $ref: '#/components/responses/PackUnavailable'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+  /api/v1/guest:
+    post:
+      operationId: createGuest
+      summary: Issue an opaque guest token bound to a downloaded pack version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GuestRequest'
+      responses:
+        '201':
+          description: New guest and token, valid for seven days from issuance
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guest'
+        '404':
+          $ref: '#/components/responses/PackUnavailable'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+  /api/v1/sync:
+    post:
+      operationId: syncAttempts
+      summary: Atomically apply an ordered batch of attempts for a guest
+      description: |
+        Maximum request body size is 64 KiB. The batch contains 1–25 events
+        in strictly increasing sequence order. A successful response contains
+        one acknowledgement per submitted ID in request order after commit.
+        Failure rolls back all new events and progress in the batch.
+      security:
+        - guestToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncRequest'
+      responses:
+        '200':
+          description: Committed receipt for this batch
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncReceipt'
+        '401':
+          $ref: '#/components/responses/GuestUnauthorized'
+        '409':
+          $ref: '#/components/responses/SyncConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+components:
+  securitySchemes:
+    guestToken:
+      type: http
+      scheme: bearer
+      description: Opaque token from POST /api/v1/guest
+  headers:
+    NoStore:
+      required: true
+      schema:
+        type: string
+        const: no-store
+    RetryAfter:
+      description: Optional retry delay in seconds or HTTP-date when known
+      schema:
+        type: string
+  schemas:
+    Health:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Health'
+    Ready:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Ready'
+    Language:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Language'
+    Pack:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Pack'
+    GuestRequest:
+      $ref: './schemas/wire.v1.schema.json#/$defs/GuestRequest'
+    Guest:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Guest'
+    Attempt:
+      $ref: './schemas/wire.v1.schema.json#/$defs/Attempt'
+    SyncRequest:
+      $ref: './schemas/wire.v1.schema.json#/$defs/SyncRequest'
+    SyncReceipt:
+      $ref: './schemas/wire.v1.schema.json#/$defs/SyncReceipt'
+    ApiError:
+      $ref: './schemas/wire.v1.schema.json#/$defs/ApiError'
+  responses:
+    PackUnavailable:
+      description: 'pack_unavailable — no matching published pack'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ValidationError:
+      description: 'validation_error — invalid request shape, sequence order, or selected option'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    TemporarilyUnavailable:
+      description: 'temporarily_unavailable — deployment or storage is temporarily unavailable'
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    RateLimited:
+      description: 'rate_limited — request limit exceeded'
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    GuestUnauthorized:
+      description: 'guest_unauthorized — missing, invalid or expired guest token'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    SyncConflict:
+      description: 'sync_conflict — entire batch rolled back; details identifies the conflict'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PayloadTooLarge:
+      description: 'payload_too_large — sync body exceeds 64 KiB'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
