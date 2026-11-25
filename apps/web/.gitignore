@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/api/wire.generated.d.ts
+*.local

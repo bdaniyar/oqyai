@@ -1,0 +1,173 @@
+[
+  {
+    "name": "compact-upshift-hint-and-exhaustion",
+    "pack_file": "packs/engine-only.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "engine-only", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "engine-only", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "engine-only", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "engine-only", "pack_version": 1, "task_id": "p-li-01", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005", "sequence": 5, "pack_id": "engine-only", "pack_version": 1, "task_id": "p-li-02", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000006", "sequence": 6, "pack_id": "engine-only", "pack_version": 1, "task_id": "p-li-03", "selected_option_id": "o-d", "hint_used": true}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-03"},
+        {"sequence": 3, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-01"},
+        {"sequence": 4, "skills": [[4, 2, 2, 1, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-02"},
+        {"sequence": 5, "skills": [[6, 3, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-03"},
+        {"sequence": 6, "skills": [[7, 4, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": null}
+      ]
+    }
+  },
+  {
+    "name": "publication-locates-ascii-tie-break-and-upshift",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-01", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005", "sequence": 5, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-02", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000006", "sequence": 6, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-03", "selected_option_id": "o-d", "hint_used": true}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-03"},
+        {"sequence": 3, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-01"},
+        {"sequence": 4, "skills": [[4, 2, 2, 1, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-02"},
+        {"sequence": 5, "skills": [[6, 3, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-03"},
+        {"sequence": 6, "next_task_id": "p-li-04", "skills": [[7, 4, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]}
+      ]
+    }
+  },
+  {
+    "name": "incorrect-diagnostic-starts-at-level-one",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-04", "selected_option_id": "o-b", "hint_used": false}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "next_task_id": "d-02", "skills": [[0, 1, 1, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]]},
+        {"sequence": 2, "next_task_id": "d-03", "skills": [[0, 1, 1, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]]},
+        {"sequence": 3, "next_task_id": "p-li-04", "skills": [[0, 1, 1, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 4, "next_task_id": "p-li-01", "skills": [[2, 2, 1, 1, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]}
+      ]
+    }
+  },
+  {
+    "name": "two-incorrect-at-target-downshift",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005", "sequence": 5, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-02", "selected_option_id": "o-b", "hint_used": false}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-03"},
+        {"sequence": 3, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-01"},
+        {"sequence": 4, "next_task_id": "p-li-02", "skills": [[2, 2, 2, 0, 1], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 5, "next_task_id": "p-li-04", "skills": [[2, 3, 1, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]}
+      ]
+    }
+  },
+  {
+    "name": "hint-resets-upshift-streak",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-01", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005", "sequence": 5, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-02", "selected_option_id": "o-c", "hint_used": true}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-03"},
+        {"sequence": 3, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-01"},
+        {"sequence": 4, "skills": [[4, 2, 2, 1, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-02"},
+        {"sequence": 5, "next_task_id": "p-li-04", "skills": [[5, 3, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]}
+      ]
+    }
+  },
+  {
+    "name": "fallback-equal-distance-chooses-easier",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": true},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-mi-01", "selected_option_id": "o-c", "hint_used": false}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "next_task_id": "d-03", "skills": [[2, 1, 2, 0, 0], [1, 1, 2, 0, 0], [0, 0, 2, 0, 0]]},
+        {"sequence": 3, "next_task_id": "p-mi-01", "skills": [[2, 1, 2, 0, 0], [1, 1, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 4, "next_task_id": "p-mi-02", "skills": [[2, 1, 2, 0, 0], [3, 2, 2, 0, 0], [2, 1, 2, 0, 0]]}
+      ]
+    }
+  },
+  {
+    "name": "publication-run-visits-all-skills-and-exhausts",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "events": [
+      {"attempt_id": "a0983861-c987-4207-a8fd-637347ef1231", "sequence": 1, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-01", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2", "sequence": 2, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-02", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee", "sequence": 3, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "d-03", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000004", "sequence": 4, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-01", "selected_option_id": "o-a", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005", "sequence": 5, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-02", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000006", "sequence": 6, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-03", "selected_option_id": "o-d", "hint_used": true},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000007", "sequence": 7, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-li-04", "selected_option_id": "o-b", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000008", "sequence": 8, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-mi-01", "selected_option_id": "o-c", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000009", "sequence": 9, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-mi-02", "selected_option_id": "o-d", "hint_used": false},
+      {"attempt_id": "5c15c717-e3d0-4e97-b9df-000000000010", "sequence": 10, "pack_id": "reading-ru-demo", "pack_version": 1, "task_id": "p-in-01", "selected_option_id": "o-b", "hint_used": false}
+    ],
+    "expected": {
+      "skill_order": ["locate_information", "main_idea", "inference"],
+      "columns": ["e", "n", "level", "correct_streak", "incorrect_streak"],
+      "steps": [
+        {"sequence": 0, "skills": [[0, 0, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-01"},
+        {"sequence": 1, "skills": [[2, 1, 2, 0, 0], [0, 0, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-02"},
+        {"sequence": 2, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [0, 0, 2, 0, 0]], "next_task_id": "d-03"},
+        {"sequence": 3, "skills": [[2, 1, 2, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-01"},
+        {"sequence": 4, "skills": [[4, 2, 2, 1, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-02"},
+        {"sequence": 5, "skills": [[6, 3, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]], "next_task_id": "p-li-03"},
+        {"sequence": 6, "next_task_id": "p-li-04", "skills": [[7, 4, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 7, "next_task_id": "p-mi-01", "skills": [[9, 5, 3, 0, 0], [2, 1, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 8, "next_task_id": "p-mi-02", "skills": [[9, 5, 3, 0, 0], [4, 2, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 9, "next_task_id": "p-in-01", "skills": [[9, 5, 3, 0, 0], [6, 3, 2, 0, 0], [2, 1, 2, 0, 0]]},
+        {"sequence": 10, "next_task_id": null, "skills": [[9, 5, 3, 0, 0], [6, 3, 2, 0, 0], [4, 2, 2, 1, 0]]}
+      ]
+    }
+  }
+]

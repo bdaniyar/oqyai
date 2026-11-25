@@ -1,0 +1,162 @@
+[
+  {
+    "name": "attempt-uuid-format",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "not-a-uuid",
+      "sequence": 1,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "guest-date-time-format",
+    "schema": "Guest",
+    "body": {
+      "guest_id": "2af0d531-7a8b-4def-82bc-84cb19160ec8",
+      "access_token": "example-opaque-demo-token",
+      "expires_at": "2026-12-04"
+    }
+  },
+  {
+    "name": "sequence-as-a-string",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": "1",
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "boolean-as-integer",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": true,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "hint-as-a-string",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": 1,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": "true"
+    }
+  },
+  {
+    "name": "sequence-outside-safe-integer-range",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": 9007199254740992,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "negative-pack-version",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": 1,
+      "pack_id": "reading-ru-demo",
+      "pack_version": -1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "nonintegral-sequence",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": 1.5,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false
+    }
+  },
+  {
+    "name": "pack-id-with-trailing-newline",
+    "schema": "GuestRequest",
+    "body": {
+      "pack_id": "reading-ru-demo\n",
+      "pack_version": 1
+    }
+  },
+  {
+    "name": "attempt-with-unknown-field",
+    "schema": "Attempt",
+    "body": {
+      "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+      "sequence": 1,
+      "pack_id": "reading-ru-demo",
+      "pack_version": 1,
+      "task_id": "d-01",
+      "selected_option_id": "o-b",
+      "hint_used": false,
+      "correct": true
+    }
+  },
+  {
+    "name": "empty-attempt-batch",
+    "schema": "SyncRequest",
+    "body": {
+      "events": []
+    }
+  },
+  {
+    "name": "invalid-ack-status",
+    "schema": "SyncReceipt",
+    "body": {
+      "acknowledgements": [
+        {
+          "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+          "status": "pending"
+        }
+      ],
+      "last_sequence": 1
+    }
+  },
+  {
+    "name": "conflict-without-details",
+    "schema": "ApiError",
+    "body": {
+      "error": {
+        "code": "sync_conflict"
+      }
+    }
+  },
+  {
+    "name": "unknown-error-code",
+    "schema": "ApiError",
+    "body": {
+      "error": {
+        "code": "database_error"
+      }
+    }
+  }
+]

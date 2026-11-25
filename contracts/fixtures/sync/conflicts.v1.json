@@ -1,0 +1,601 @@
+[
+  {
+    "name": "sequence-gap-then-rollback-entire-batch",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-03",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "5c15c717-e3d0-4e97-b9df-000000000005",
+              "sequence": 5,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "p-li-02",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "sync_conflict",
+            "details": {
+              "reason": "sequence_gap",
+              "event_index": 1,
+              "expected_sequence": 3
+            }
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-03",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 3
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "name": "same-attempt-id-with-changed-answer",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-a",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "sync_conflict",
+            "details": {
+              "reason": "attempt_id_reused",
+              "event_index": 0,
+              "expected_sequence": 3
+            }
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "same-sequence-with-different-attempt-id",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "5c15c717-e3d0-4e97-b9df-000000000099",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "sync_conflict",
+            "details": {
+              "reason": "sequence_reused",
+              "event_index": 0,
+              "expected_sequence": 3
+            }
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "different-pack-version",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 2,
+              "task_id": "d-03",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "sync_conflict",
+            "details": {
+              "reason": "pack_mismatch",
+              "event_index": 0,
+              "expected_sequence": 3
+            }
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "unexpected-next-task",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "p-li-01",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "sync_conflict",
+            "details": {
+              "reason": "unexpected_task",
+              "event_index": 0,
+              "expected_sequence": 3
+            }
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "unknown-selected-option",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-03",
+              "selected_option_id": "o-unknown",
+              "hint_used": false
+            }
+          ]
+        },
+        "status": 422,
+        "response": {
+          "error": {
+            "code": "validation_error"
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "non-increasing-request-order",
+    "pack_file": "packs/reading-ru-demo.v1.json",
+    "exchanges": [
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "sequence": 1,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-01",
+              "selected_option_id": "o-b",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "acknowledgements": [
+            {
+              "attempt_id": "a0983861-c987-4207-a8fd-637347ef1231",
+              "status": "accepted"
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "status": "accepted"
+            }
+          ],
+          "last_sequence": 2
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      },
+      {
+        "request": {
+          "events": [
+            {
+              "attempt_id": "67876b21-eabd-473a-8fe1-db62fbc22fee",
+              "sequence": 3,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-03",
+              "selected_option_id": "o-c",
+              "hint_used": false
+            },
+            {
+              "attempt_id": "9f782dad-2d64-4dbd-a4fa-2d780386fce2",
+              "sequence": 2,
+              "pack_id": "reading-ru-demo",
+              "pack_version": 1,
+              "task_id": "d-02",
+              "selected_option_id": "o-a",
+              "hint_used": true
+            }
+          ]
+        },
+        "status": 422,
+        "response": {
+          "error": {
+            "code": "validation_error"
+          }
+        },
+        "receipt_lost": false,
+        "committed_sequences": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+    },
+    "Uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "Skill": {
+      "enum": [
+        "locate_information",
+        "main_idea",
+        "inference"
+      ]
+    },
+    "Option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "Passage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "original",
+                "licensed",
+                "public_domain"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "Task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "passage_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "phase": {
+          "enum": [
+            "diagnostic",
+            "practice"
+          ]
+        },
+        "skill": {
+          "$ref": "#/$defs/Skill"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "correct_option_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "id",
+        "passage_id",
+        "phase",
+        "skill",
+        "difficulty",
+        "question",
+        "options",
+        "correct_option_id",
+        "hint",
+        "explanation",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "Pack": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/V1"
+        },
+        "engine_version": {
+          "$ref": "#/$defs/V1"
+        },
+        "pack_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "pack_version": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "grade_band": {
+          "const": "7-9"
+        },
+        "skills": {
+          "const": [
+            "locate_information",
+            "main_idea",
+            "inference"
+          ]
+        },
+        "diagnostic_task_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "passages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Passage"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "minItems": 4,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "schema_version",
+        "engine_version",
+        "pack_id",
+        "pack_version",
+        "language",
+        "grade_band",
+        "skills",
+        "diagnostic_task_ids",
+        "passages",
+        "tasks"
+      ],
+      "additionalProperties": false
+    },
+    "GuestRequest": {
+      "type": "object",
+      "properties": {
+        "pack_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "pack_version": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        }
+      },
+      "required": [
+        "pack_id",
+        "pack_version"
+      ],
+      "additionalProperties": false
+    },
+    "Guest": {
+      "type": "object",
+      "properties": {
+        "guest_id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "access_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "guest_id",
+        "access_token",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "Attempt": {
+      "type": "object",
+      "properties": {
+        "attempt_id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "sequence": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        },
+        "pack_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "pack_version": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        },
+        "task_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "selected_option_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "hint_used": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "sequence",
+        "pack_id",
+        "pack_version",
+        "task_id",
+        "selected_option_id",
+        "hint_used"
+      ],
+      "additionalProperties": false
+    },
+    "SyncRequest": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Attempt"
+          },
+          "minItems": 1,
+          "maxItems": 25
+        }
+      },
+      "required": [
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "SyncReceipt": {
+      "type": "object",
+      "properties": {
+        "acknowledgements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt_id": {
+                "$ref": "#/$defs/Uuid"
+              },
+              "status": {
+                "enum": [
+                  "accepted",
+                  "duplicate"
+                ]
+              }
+            },
+            "required": [
+              "attempt_id",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 25
+        },
+        "last_sequence": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        }
+      },
+      "required": [
+        "acknowledgements",
+        "last_sequence"
+      ],
+      "additionalProperties": false
+    },
+    "ConflictDetails": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "sequence_gap",
+            "attempt_id_reused",
+            "sequence_reused",
+            "pack_mismatch",
+            "unexpected_task"
+          ]
+        },
+        "event_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "expected_sequence": {
+          "$ref": "#/$defs/SafePositiveInteger"
+        }
+      },
+      "required": [
+        "reason",
+        "event_index",
+        "expected_sequence"
+      ],
+      "additionalProperties": false
+    },
+    "ApiError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "sync_conflict"
+                },
+                "details": {
+                  "$ref": "#/$defs/ConflictDetails"
+                }
+              },
+              "required": [
+                "code",
+                "details"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "pack_unavailable",
+                    "validation_error",
+                    "temporarily_unavailable",
+                    "rate_limited",
+                    "guest_unauthorized",
+                    "payload_too_large"
+                  ]
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "AIDraft": {
+      "type": "object",
+      "properties": {
+        "draft_schema_version": {
+          "$ref": "#/$defs/V1"
+        },
+        "passage": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "source_id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "title",
+            "text",
+            "source_id"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "o-a",
+                  "o-b",
+                  "o-c",
+                  "o-d"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "correct_option_id": {
+          "enum": [
+            "o-a",
+            "o-b",
+            "o-c",
+            "o-d"
+          ]
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "skill": {
+          "$ref": "#/$defs/Skill"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "grade": {
+          "type": "integer",
+          "minimum": 7,
+          "maximum": 9
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "draft_schema_version",
+        "passage",
+        "question",
+        "options",
+        "correct_option_id",
+        "hint",
+        "explanation",
+        "skill",
+        "difficulty",
+        "grade",
+        "language",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "Language": {
+      "type": "string",
+      "enum": [
+        "ru",
+        "kk"
+      ]
+    },
+    "SafePositiveInteger": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "V1": {
+      "type": "integer",
+      "const": 1
+    },
+    "Health": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Ready": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ready"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "urn:oqyai:wire:v1"
+}
