@@ -1,0 +1,298 @@
+{
+  "fixed_code_commit": "88111e1218d2932a2a7da710e0b46deebbaa194a",
+  "sdk_versions": {
+    "coach": "3.6.1",
+    "content": "3.6.1"
+  },
+  "free_tier_confirmed": true,
+  "model": "gemini-3.5-flash-lite",
+  "local_timeout_seconds": 5,
+  "sdk_retries": 0,
+  "coach_retries": 0,
+  "fallback_used": false,
+  "allowed_calls": 6,
+  "observed_calls": 5,
+  "deadline_comparison": {
+    "calls": [
+      3,
+      4
+    ],
+    "same_profile_and_request_body_settings": true,
+    "old_sdk_http_options_timeout_ms": 5000,
+    "fixed_x_server_timeout_present": false,
+    "provider_status_before": 400,
+    "provider_status_after": 200
+  },
+  "calls": [
+    {
+      "number": 1,
+      "scenario": "without-thinking",
+      "profile_id": "inference_practice",
+      "at": "2026-11-26T22:50:40.526000+05:00",
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "synthetic_payload": {
+          "language": "ru",
+          "grade_band": "7-9",
+          "focus_skill": "inference",
+          "skills": {
+            "locate_information": {
+              "observations": 3,
+              "evidence_score": 1.0,
+              "recommended_level": 3
+            },
+            "main_idea": {
+              "observations": 3,
+              "evidence_score": 0.833,
+              "recommended_level": 2
+            },
+            "inference": {
+              "observations": 4,
+              "evidence_score": 0.25,
+              "recommended_level": 1
+            }
+          }
+        },
+        "response_json_schema_sha256": "333c1038502bd164f3222a5daaf1368f12d55ed90105a7434397a131c0e72df8",
+        "string_length_keywords_present": true,
+        "thinking_config_present": false,
+        "max_output_tokens": 1024,
+        "learner_headers_forwarded": false
+      },
+      "provider_http_status": 400,
+      "latency_ms": 501,
+      "diagnostic": {
+        "http_code": 400,
+        "status": "INVALID_ARGUMENT",
+        "message": "Provider message omitted",
+        "fields": []
+      }
+    },
+    {
+      "number": 2,
+      "scenario": "without-string-length-keywords",
+      "profile_id": "inference_practice",
+      "at": "2026-11-26T22:52:05.955000+05:00",
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "synthetic_payload": {
+          "language": "ru",
+          "grade_band": "7-9",
+          "focus_skill": "inference",
+          "skills": {
+            "locate_information": {
+              "observations": 3,
+              "evidence_score": 1.0,
+              "recommended_level": 3
+            },
+            "main_idea": {
+              "observations": 3,
+              "evidence_score": 0.833,
+              "recommended_level": 2
+            },
+            "inference": {
+              "observations": 4,
+              "evidence_score": 0.25,
+              "recommended_level": 1
+            }
+          }
+        },
+        "response_json_schema_sha256": "7aae208e8d2a63a9a0834732857887c71686723f91f782e70fc275c437ec2df1",
+        "string_length_keywords_present": false,
+        "thinking_config_present": false,
+        "max_output_tokens": 1024,
+        "learner_headers_forwarded": false
+      },
+      "provider_http_status": 400,
+      "latency_ms": 395,
+      "diagnostic": {
+        "http_code": 400,
+        "status": "INVALID_ARGUMENT",
+        "message": "[redacted] set [redacted] is too [redacted] minimum allowed [redacted] is [redacted]",
+        "fields": []
+      }
+    },
+    {
+      "number": 3,
+      "scenario": "ai01-output-token-ceiling",
+      "profile_id": "inference_practice",
+      "at": "2026-11-26T22:52:49.849000+05:00",
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "synthetic_payload": {
+          "language": "ru",
+          "grade_band": "7-9",
+          "focus_skill": "inference",
+          "skills": {
+            "locate_information": {
+              "observations": 3,
+              "evidence_score": 1.0,
+              "recommended_level": 3
+            },
+            "main_idea": {
+              "observations": 3,
+              "evidence_score": 0.833,
+              "recommended_level": 2
+            },
+            "inference": {
+              "observations": 4,
+              "evidence_score": 0.25,
+              "recommended_level": 1
+            }
+          }
+        },
+        "response_json_schema_sha256": "7aae208e8d2a63a9a0834732857887c71686723f91f782e70fc275c437ec2df1",
+        "string_length_keywords_present": false,
+        "thinking_config_present": false,
+        "max_output_tokens": 8192,
+        "learner_headers_forwarded": false
+      },
+      "provider_http_status": 400,
+      "latency_ms": 396,
+      "diagnostic": {
+        "http_code": 400,
+        "status": "INVALID_ARGUMENT",
+        "message": "[redacted] set [redacted] is too [redacted] minimum allowed [redacted] is [redacted]",
+        "fields": []
+      }
+    },
+    {
+      "number": 4,
+      "scenario": "local-timeout-only",
+      "profile_id": "inference_practice",
+      "at": "2026-11-26T22:55:36.266000+05:00",
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "synthetic_payload": {
+          "language": "ru",
+          "grade_band": "7-9",
+          "focus_skill": "inference",
+          "skills": {
+            "locate_information": {
+              "observations": 3,
+              "evidence_score": 1.0,
+              "recommended_level": 3
+            },
+            "main_idea": {
+              "observations": 3,
+              "evidence_score": 0.833,
+              "recommended_level": 2
+            },
+            "inference": {
+              "observations": 4,
+              "evidence_score": 0.25,
+              "recommended_level": 1
+            }
+          }
+        },
+        "response_json_schema_sha256": "7aae208e8d2a63a9a0834732857887c71686723f91f782e70fc275c437ec2df1",
+        "string_length_keywords_present": false,
+        "thinking_config_present": false,
+        "max_output_tokens": 8192,
+        "learner_headers_forwarded": false,
+        "x_server_timeout": null
+      },
+      "provider_http_status": 200,
+      "latency_ms": 2351,
+      "provider_response": {
+        "model_version": "gemini-3.5-flash-lite",
+        "response_id": "mHIIa6W8JaKc28oP3Pi3oAY",
+        "finish_reason": "STOP",
+        "usage": {
+          "promptTokenCount": 173,
+          "candidatesTokenCount": 93,
+          "totalTokenCount": 266
+        },
+        "raw_structured_output": "{\n  \"focus_skill\": \"inference\",\n  \"summary\": \"Потренируйся делать выводы из текста.\",\n  \"reason\": \"В этом примере у выбранного навыка самая низкая доля набранных баллов.\",\n  \"strategies\": [\n    \"Собери две подсказки из разных частей текста.\",\n    \"Проверь, подтверждается ли вывод конкретным фактом.\"\n  ]\n}"
+      },
+      "validation": {
+        "structured_output_valid": true,
+        "expected_focus": "inference",
+        "browser_payload_verified": true,
+        "learner_state_unchanged": true,
+        "ui_verified": true
+      },
+      "endpoint_response": {
+        "focus_skill": "inference",
+        "summary": "Потренируйся делать выводы из текста.",
+        "reason": "В этом примере у выбранного навыка самая низкая доля набранных баллов.",
+        "strategies": [
+          "Собери две подсказки из разных частей текста.",
+          "Проверь, подтверждается ли вывод конкретным фактом."
+        ],
+        "source": "gemini",
+        "profile_id": "inference_practice"
+      },
+      "screenshot": "live-inference-desktop.png"
+    },
+    {
+      "number": 5,
+      "scenario": "local-timeout-only",
+      "profile_id": "information_practice",
+      "at": "2026-11-26T22:55:38.789000+05:00",
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "synthetic_payload": {
+          "language": "ru",
+          "grade_band": "7-9",
+          "focus_skill": "locate_information",
+          "skills": {
+            "locate_information": {
+              "observations": 4,
+              "evidence_score": 0.25,
+              "recommended_level": 1
+            },
+            "main_idea": {
+              "observations": 3,
+              "evidence_score": 0.833,
+              "recommended_level": 2
+            },
+            "inference": {
+              "observations": 3,
+              "evidence_score": 1.0,
+              "recommended_level": 3
+            }
+          }
+        },
+        "response_json_schema_sha256": "2622d64da4905c312e1563288cfe8ee0926ddacf15f90c31c8fbd53b5d63523c",
+        "string_length_keywords_present": false,
+        "thinking_config_present": false,
+        "max_output_tokens": 8192,
+        "learner_headers_forwarded": false,
+        "x_server_timeout": null
+      },
+      "provider_http_status": 200,
+      "latency_ms": 998,
+      "provider_response": {
+        "model_version": "gemini-3.5-flash-lite",
+        "response_id": "mnIIa-rwNp_PvdIPoIqzuQg",
+        "finish_reason": "STOP",
+        "usage": {
+          "promptTokenCount": 175,
+          "candidatesTokenCount": 103,
+          "totalTokenCount": 278
+        },
+        "raw_structured_output": "{\n  \"focus_skill\": \"locate_information\",\n  \"summary\": \"Потренируй поиск точных фактов в тексте.\",\n  \"reason\": \"В этом примере у выбранного навыка самая низкая доля набранных баллов.\",\n  \"strategies\": [\n    \"Выдели в вопросе дату, место или условие, которое нужно найти.\",\n    \"Проверь найденный факт вместе с соседним предложением.\"\n  ]\n}"
+      },
+      "validation": {
+        "structured_output_valid": true,
+        "expected_focus": "locate_information",
+        "browser_payload_verified": true,
+        "learner_state_unchanged": true,
+        "ui_verified": true
+      },
+      "endpoint_response": {
+        "focus_skill": "locate_information",
+        "summary": "Потренируй поиск точных фактов в тексте.",
+        "reason": "В этом примере у выбранного навыка самая низкая доля набранных баллов.",
+        "strategies": [
+          "Выдели в вопросе дату, место или условие, которое нужно найти.",
+          "Проверь найденный факт вместе с соседним предложением."
+        ],
+        "source": "gemini",
+        "profile_id": "information_practice"
+      },
+      "screenshot": "live-information-mobile.png"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "rejected": true,
+  "reason": "invalid draft: evidence.quote is not an exact substring of passage.text",
+  "exit_code": 5,
+  "request": {
+    "source_id": "printing-for-fair-ru",
+    "language": "ru",
+    "grade": 9,
+    "skill": "inference",
+    "difficulty": 3,
+    "title": "Где напечатать материалы к ярмарке",
+    "source_sha256": "f62624a4cb0e1e33ab95aeb706c35bab6312664d45cd6f817d7c41a517878938"
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "ai-draft-ru-v2",
+  "created_at": "2026-11-26T11:36:57Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 2624,
+      "usage": {
+        "input_tokens": 803,
+        "output_tokens": 864,
+        "total_tokens": 1667
+      },
+      "request_id": "0RkIa9WWMOuTvdIP8ZHu0QE",
+      "stop_reason": "STOP",
+      "errors": [
+        "passage.text differs from the supplied source text",
+        "evidence.quote is not an exact substring of passage.text"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 2601,
+      "usage": {
+        "input_tokens": 803,
+        "output_tokens": 915,
+        "total_tokens": 1718
+      },
+      "request_id": "1BkIa5GUBL34vdIP4sa_sA4",
+      "stop_reason": "STOP",
+      "errors": [
+        "evidence.quote is not an exact substring of passage.text"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 3,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 2684,
+      "usage": {
+        "input_tokens": 803,
+        "output_tokens": 975,
+        "total_tokens": 1778
+      },
+      "request_id": "1hkIa5HWKJGlxN8P04jfuQM",
+      "stop_reason": "STOP",
+      "errors": [
+        "evidence.quote is not an exact substring of passage.text"
+      ],
+      "warnings": []
+    }
+  ]
+}

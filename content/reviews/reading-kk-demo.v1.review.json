@@ -1,0 +1,366 @@
+{
+  "manifest_version": 2,
+  "pack_id": "reading-kk-demo",
+  "pack_version": 1,
+  "language": "kk",
+  "pack_file": "content/packs/reading-kk-demo.v1.json",
+  "pack_sha256": "bb2da771d5760a5468a884732fdf0e0eab8981fcdbb17a2222d4ccdebf67a535",
+  "status": "pilot_approved",
+  "authorship": {
+    "human_authored": false,
+    "ai_generated": true,
+    "drafted_by": "Claude Opus 5.5 (AI coding assistant) in development sessions, 2026-11-25/26",
+    "pipeline": "Written directly in the session; not produced by tools/content and no live LLM API call.",
+    "sources": "Original fictional functional-literacy texts written for OqyAI and labelled in the text as educational examples.",
+    "revisions": [
+      "2026-11-26: captain's preliminary AI-assisted language review applied (p-li-03 grammar, p-in-01 bus number, p-in-03 stop definition, skill label, fictional-text labels). This is not a human approval.",
+      "2026-11-27: final AI language and evidence review. The captain authorized pilot publication."
+    ]
+  },
+  "ui_dictionary": {
+    "file": "apps/web/src/i18n/kk.ts",
+    "sha256": "d7265f072721924fba6a9f0c293433c15fc2d990c34544eb55b651707b9879be",
+    "reviewed": null,
+    "ai_reviewed": true
+  },
+  "review": {
+    "required": "A fluent Kazakh reviewer approves every text, question, option, answer key, hint, explanation and the KK interface dictionary.",
+    "reviewer": null,
+    "reviewed_at": null,
+    "notes": ""
+  },
+  "checklist_items": {
+    "text_language": "Мәтін мен сұрақ сауатты, табиғи қазақ тілінде жазылған",
+    "single_answer": "Тек бір нұсқа дұрыс және мәтінмен дәлелденеді",
+    "distractors": "Қате нұсқалар сенімді, бірақ мәтінмен жоққа шығарылады",
+    "hint": "Кеңес жауапты ашпай, мәтіннен іздеуге бағыттайды",
+    "explanation": "Түсіндірме дұрыс және түсінікті",
+    "evidence": "Дәйексөз жауапты растайды",
+    "age_appropriate": "Мазмұн 7–9 сынып оқушыларына лайық",
+    "skill_and_level": "Тапсырма көрсетілген дағды мен деңгейге сәйкес"
+  },
+  "tasks": [
+    {
+      "task_id": "d-01",
+      "skill": "locate_information",
+      "difficulty": 2,
+      "phase": "diagnostic",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "d-02",
+      "skill": "main_idea",
+      "difficulty": 2,
+      "phase": "diagnostic",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "d-03",
+      "skill": "inference",
+      "difficulty": 2,
+      "phase": "diagnostic",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-li-01",
+      "skill": "locate_information",
+      "difficulty": 1,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-li-02",
+      "skill": "locate_information",
+      "difficulty": 2,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-li-03",
+      "skill": "locate_information",
+      "difficulty": 3,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-mi-01",
+      "skill": "main_idea",
+      "difficulty": 1,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-mi-02",
+      "skill": "main_idea",
+      "difficulty": 2,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-mi-03",
+      "skill": "main_idea",
+      "difficulty": 3,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-in-01",
+      "skill": "inference",
+      "difficulty": 1,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-in-02",
+      "skill": "inference",
+      "difficulty": 2,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    },
+    {
+      "task_id": "p-in-03",
+      "skill": "inference",
+      "difficulty": 3,
+      "phase": "practice",
+      "checks": {
+        "text_language": null,
+        "single_answer": null,
+        "distractors": null,
+        "hint": null,
+        "explanation": null,
+        "evidence": null,
+        "age_appropriate": null,
+        "skill_and_level": null
+      },
+      "ai_checks": {
+        "text_language": true,
+        "single_answer": true,
+        "distractors": true,
+        "hint": true,
+        "explanation": true,
+        "evidence": true,
+        "age_appropriate": true,
+        "skill_and_level": true
+      }
+    }
+  ],
+  "pilot_review": {
+    "method": "ai",
+    "reviewed_by": "OpenAI Codex",
+    "reviewed_at": "2026-11-27",
+    "authorized_role": "captain",
+    "authorized_by": "bdaniyar",
+    "authorized_at": "2026-11-27",
+    "notes": "Captain authorized a pilot after AI review and technical validation. Professional human review is pending.",
+    "report": "content/reviews/reading-kk-demo.v1.AI-REVIEW.md"
+  }
+}

@@ -595,6 +595,68 @@
         "status"
       ],
       "additionalProperties": false
+    },
+    "CoachDemoRequest": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "enum": [
+            "inference_practice",
+            "information_practice"
+          ]
+        }
+      },
+      "required": [
+        "profile_id"
+      ],
+      "additionalProperties": false
+    },
+    "CoachDemoResponse": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "enum": [
+            "inference_practice",
+            "information_practice"
+          ]
+        },
+        "source": {
+          "const": "gemini"
+        },
+        "focus_skill": {
+          "$ref": "#/$defs/Skill"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "strategies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "profile_id",
+        "source",
+        "focus_skill",
+        "summary",
+        "reason",
+        "strategies"
+      ],
+      "additionalProperties": false
     }
   },
   "$id": "urn:oqyai:wire:v1"

@@ -1,0 +1,1050 @@
+{
+  "_comment": "Shared by apps/web (Vitest) and apps/api (pytest): the Kazakh review gate must give the same verdict in both languages. Ops: set/delete take a path; pop/reverse/append act on a list at path.",
+  "inputs": {
+    "pack_id": "reading-kk-demo",
+    "pack_version": 1,
+    "pack_task_ids": [
+      "d-01",
+      "d-02",
+      "d-03",
+      "p-01"
+    ],
+    "pack_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dictionary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "approved_manifest": {
+    "manifest_version": 2,
+    "pack_id": "reading-kk-demo",
+    "pack_version": 1,
+    "language": "kk",
+    "pack_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "approved",
+    "ui_dictionary": {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reviewed": true
+    },
+    "review": {
+      "reviewer": "Test Reviewer",
+      "reviewed_at": "2026-11-27"
+    },
+    "checklist_items": {
+      "text_language": "check text_language",
+      "single_answer": "check single_answer",
+      "distractors": "check distractors",
+      "hint": "check hint",
+      "explanation": "check explanation",
+      "evidence": "check evidence",
+      "age_appropriate": "check age_appropriate",
+      "skill_and_level": "check skill_and_level"
+    },
+    "tasks": [
+      {
+        "task_id": "d-01",
+        "checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "d-02",
+        "checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "d-03",
+        "checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "p-01",
+        "checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "complete approval",
+      "ops": [],
+      "approved": true,
+      "claims_approval": true
+    },
+    {
+      "name": "pending status",
+      "ops": [
+        {
+          "set": [
+            "status"
+          ],
+          "value": "pending_review"
+        }
+      ],
+      "approved": false,
+      "claims_approval": false
+    },
+    {
+      "name": "unknown status",
+      "ops": [
+        {
+          "set": [
+            "status"
+          ],
+          "value": "APPROVED"
+        }
+      ],
+      "approved": false,
+      "claims_approval": false
+    },
+    {
+      "name": "reviewer missing",
+      "ops": [
+        {
+          "delete": [
+            "review",
+            "reviewer"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "reviewer blank",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewer"
+          ],
+          "value": "  "
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "reviewer not a string",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewer"
+          ],
+          "value": 7
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "review block missing",
+      "ops": [
+        {
+          "delete": [
+            "review"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "date missing",
+      "ops": [
+        {
+          "delete": [
+            "review",
+            "reviewed_at"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "date null",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewed_at"
+          ],
+          "value": null
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "date not a date",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewed_at"
+          ],
+          "value": "soon"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "date in the wrong format",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewed_at"
+          ],
+          "value": "27.11.2026"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "full timestamp is accepted",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewed_at"
+          ],
+          "value": "2026-11-27T10:30:00Z"
+        }
+      ],
+      "approved": true,
+      "claims_approval": true
+    },
+    {
+      "name": "dictionary not approved",
+      "ops": [
+        {
+          "set": [
+            "ui_dictionary",
+            "reviewed"
+          ],
+          "value": null
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "dictionary approved as a string",
+      "ops": [
+        {
+          "set": [
+            "ui_dictionary",
+            "reviewed"
+          ],
+          "value": "true"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "dictionary hash stale",
+      "ops": [
+        {
+          "set": [
+            "ui_dictionary",
+            "sha256"
+          ],
+          "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "pack hash stale",
+      "ops": [
+        {
+          "set": [
+            "pack_sha256"
+          ],
+          "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "pack id differs",
+      "ops": [
+        {
+          "set": [
+            "pack_id"
+          ],
+          "value": "reading-ru-demo"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "pack version differs",
+      "ops": [
+        {
+          "set": [
+            "pack_version"
+          ],
+          "value": 2
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "checklist renamed",
+      "ops": [
+        {
+          "set": [
+            "checklist_items"
+          ],
+          "value": {
+            "ok": "fine"
+          }
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "checklist item missing",
+      "ops": [
+        {
+          "delete": [
+            "checklist_items",
+            "hint"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "checklist has an extra item",
+      "ops": [
+        {
+          "set": [
+            "checklist_items",
+            "extra"
+          ],
+          "value": "x"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "no tasks reviewed",
+      "ops": [
+        {
+          "set": [
+            "tasks"
+          ],
+          "value": []
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "task checks empty (vacuous)",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks"
+          ],
+          "value": {}
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "one check missing",
+      "ops": [
+        {
+          "delete": [
+            "tasks",
+            1,
+            "checks",
+            "hint"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "one check null",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            2,
+            "checks",
+            "evidence"
+          ],
+          "value": null
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "one check false",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            3,
+            "checks",
+            "distractors"
+          ],
+          "value": false
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "one check truthy string",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks",
+            "evidence"
+          ],
+          "value": "yes"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "one check is 1",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks",
+            "evidence"
+          ],
+          "value": 1
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "extra check key",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks",
+            "bonus"
+          ],
+          "value": true
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "task missing",
+      "ops": [
+        {
+          "pop": [
+            "tasks"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "task reordered",
+      "ops": [
+        {
+          "reverse": [
+            "tasks"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "unknown extra task",
+      "ops": [
+        {
+          "append": [
+            "tasks"
+          ],
+          "value": {
+            "task_id": "x-99",
+            "checks": {
+              "text_language": true,
+              "single_answer": true,
+              "distractors": true,
+              "hint": true,
+              "explanation": true,
+              "evidence": true,
+              "age_appropriate": true,
+              "skill_and_level": true
+            }
+          }
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "task id changed",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "task_id"
+          ],
+          "value": "d-99"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "tasks not a list",
+      "ops": [
+        {
+          "set": [
+            "tasks"
+          ],
+          "value": "all good"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "manifest checks not an object",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks"
+          ],
+          "value": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true
+    },
+    {
+      "name": "valid pilot",
+      "base": "pilot_manifest",
+      "ops": [],
+      "approved": true,
+      "claims_approval": true,
+      "pilot": true
+    },
+    {
+      "name": "pilot lacks AI review",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "delete": [
+            "pilot_review"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot method is human",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pilot_review",
+            "method"
+          ],
+          "value": "human"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot AI review date is impossible",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pilot_review",
+            "reviewed_at"
+          ],
+          "value": "2026-02-30"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot lacks named AI reviewer",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pilot_review",
+            "reviewed_by"
+          ],
+          "value": " "
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot lacks captain authorization",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "delete": [
+            "pilot_review",
+            "authorized_by"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot authorizer is not captain",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pilot_review",
+            "authorized_role"
+          ],
+          "value": "other"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot authorization date is missing",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pilot_review",
+            "authorized_at"
+          ],
+          "value": null
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot claims a human reviewer",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "review",
+            "reviewer"
+          ],
+          "value": "Test Human"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot claims human dictionary review",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "ui_dictionary",
+            "reviewed"
+          ],
+          "value": true
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot claims a human task check",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "checks",
+            "hint"
+          ],
+          "value": true
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot AI dictionary review missing",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "delete": [
+            "ui_dictionary",
+            "ai_reviewed"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot task AI checks missing",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "delete": [
+            "tasks",
+            0,
+            "ai_checks",
+            "evidence"
+          ]
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot task AI check is truthy string",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "tasks",
+            0,
+            "ai_checks",
+            "evidence"
+          ],
+          "value": "true"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot missing task",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "tasks"
+          ],
+          "value": []
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot stale pack hash",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pack_sha256"
+          ],
+          "value": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot stale dictionary hash",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "ui_dictionary",
+            "sha256"
+          ],
+          "value": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot wrong language",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "language"
+          ],
+          "value": "ru"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot wrong ID",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pack_id"
+          ],
+          "value": "reading-ru-demo"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot wrong version",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "pack_version"
+          ],
+          "value": true
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    },
+    {
+      "name": "pilot checks cannot stand in for human review",
+      "base": "pilot_manifest",
+      "ops": [
+        {
+          "set": [
+            "status"
+          ],
+          "value": "approved"
+        }
+      ],
+      "approved": false,
+      "claims_approval": true,
+      "pilot": false
+    }
+  ],
+  "pilot_manifest": {
+    "manifest_version": 2,
+    "pack_id": "reading-kk-demo",
+    "pack_version": 1,
+    "language": "kk",
+    "pack_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "pilot_approved",
+    "ui_dictionary": {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reviewed": null,
+      "ai_reviewed": true
+    },
+    "review": {
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "checklist_items": {
+      "text_language": "check text_language",
+      "single_answer": "check single_answer",
+      "distractors": "check distractors",
+      "hint": "check hint",
+      "explanation": "check explanation",
+      "evidence": "check evidence",
+      "age_appropriate": "check age_appropriate",
+      "skill_and_level": "check skill_and_level"
+    },
+    "tasks": [
+      {
+        "task_id": "d-01",
+        "checks": {
+          "text_language": null,
+          "single_answer": null,
+          "distractors": null,
+          "hint": null,
+          "explanation": null,
+          "evidence": null,
+          "age_appropriate": null,
+          "skill_and_level": null
+        },
+        "ai_checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "d-02",
+        "checks": {
+          "text_language": null,
+          "single_answer": null,
+          "distractors": null,
+          "hint": null,
+          "explanation": null,
+          "evidence": null,
+          "age_appropriate": null,
+          "skill_and_level": null
+        },
+        "ai_checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "d-03",
+        "checks": {
+          "text_language": null,
+          "single_answer": null,
+          "distractors": null,
+          "hint": null,
+          "explanation": null,
+          "evidence": null,
+          "age_appropriate": null,
+          "skill_and_level": null
+        },
+        "ai_checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      },
+      {
+        "task_id": "p-01",
+        "checks": {
+          "text_language": null,
+          "single_answer": null,
+          "distractors": null,
+          "hint": null,
+          "explanation": null,
+          "evidence": null,
+          "age_appropriate": null,
+          "skill_and_level": null
+        },
+        "ai_checks": {
+          "text_language": true,
+          "single_answer": true,
+          "distractors": true,
+          "hint": true,
+          "explanation": true,
+          "evidence": true,
+          "age_appropriate": true,
+          "skill_and_level": true
+        }
+      }
+    ],
+    "pilot_review": {
+      "method": "ai",
+      "reviewed_by": "Test AI Reviewer",
+      "reviewed_at": "2026-11-27",
+      "authorized_role": "captain",
+      "authorized_by": "Test Captain",
+      "authorized_at": "2026-11-27"
+    }
+  }
+}

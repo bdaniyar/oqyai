@@ -1,0 +1,35 @@
+# Render Blueprint for a free public HTTPS demo (no paid plans).
+# Free web services sleep after ~15 minutes idle (cold start ~1 minute) and the
+# free PostgreSQL instance expires after 30 days — see docs/DEPLOY.md.
+# For a database without expiry, point DATABASE_URL at a free Neon project instead.
+services:
+  - type: web
+    name: oqyai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /readyz
+    autoDeploy: false
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: oqyai-db
+          property: connectionString
+      # Keep the default. "*" would let ANY client forge X-Forwarded-For and bypass the
+      # per-client rate limits (verified: 130/130 forged requests passed). With 127.0.0.1
+      # the header is ignored; limits then count per Render proxy address — see docs/DEPLOY.md.
+      - key: FORWARDED_ALLOW_IPS
+        value: "127.0.0.1"
+      - key: OQYAI_SEED_PACKS
+        value: /app/content/packs/reading-ru-demo.v2.json,/app/content/packs/reading-kk-demo.v1.json
+      - key: OQYAI_DB_WAIT_SECONDS
+        value: "120"
+
+databases:
+  - name: oqyai-db
+    plan: free
+    databaseName: oqyai
+    user: oqyai
+    postgresMajorVersion: "16"
+    ipAllowList: []

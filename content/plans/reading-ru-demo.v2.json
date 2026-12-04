@@ -1,0 +1,48 @@
+{
+  "plan_version": 1,
+  "language": "ru",
+  "grade": 8,
+  "note": "Fills practice gaps in reading-ru-demo v1 and adds instruction and offer comparisons. The editor approves a subset for publication.",
+  "items": [
+    {
+      "source_id": "roof-garden-ru",
+      "skill": "main_idea",
+      "difficulty": 2
+    },
+    {
+      "source_id": "roof-garden-ru",
+      "skill": "inference",
+      "difficulty": 3
+    },
+    {
+      "source_id": "bus-route-repair-ru",
+      "skill": "inference",
+      "difficulty": 1
+    },
+    {
+      "source_id": "bus-route-repair-ru",
+      "skill": "locate_information",
+      "difficulty": 2
+    },
+    {
+      "source_id": "reading-club-ru",
+      "skill": "main_idea",
+      "difficulty": 2
+    },
+    {
+      "source_id": "reading-club-ru",
+      "skill": "inference",
+      "difficulty": 2
+    },
+    {
+      "source_id": "printing-for-fair-ru",
+      "skill": "locate_information",
+      "difficulty": 2
+    },
+    {
+      "source_id": "printing-for-fair-ru",
+      "skill": "inference",
+      "difficulty": 3
+    }
+  ]
+}

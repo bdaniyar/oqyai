@@ -1,0 +1,52 @@
+name: Backend PostgreSQL checks
+
+on:
+  pull_request:
+    paths:
+      - 'apps/api/**'
+      - 'contracts/**'
+      - '.github/workflows/backend-core.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'contracts/**'
+      - '.github/workflows/backend-core.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-postgres-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: oqyai
+          POSTGRES_USER: oqyai
+          POSTGRES_PASSWORD: oqyai
+        ports:
+          - '55432:5432'
+        options: >-
+          --health-cmd "pg_isready -U oqyai -d oqyai"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://oqyai:oqyai@127.0.0.1:55432/oqyai
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.24"
+          cache-dependency-glob: apps/api/uv.lock
+      - run: uv sync --project apps/api --locked
+      - run: uv run --project apps/api --locked pytest apps/api/integration_tests

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-26T20:02:58.988Z",
+  "coach_requests_sent": 2,
+  "coach_responses": [
+    {
+      "status": 200,
+      "cache_control": "no-store",
+      "source": "gemini",
+      "profile_id": "inference_practice",
+      "focus_skill": "inference",
+      "error_code": null,
+      "strategies": 2
+    },
+    {
+      "status": 200,
+      "cache_control": "no-store",
+      "source": "gemini",
+      "profile_id": "information_practice",
+      "focus_skill": "locate_information",
+      "error_code": null,
+      "strategies": 2
+    }
+  ]
+}

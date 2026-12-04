@@ -1,0 +1,248 @@
+name: Full-stack and release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fullstack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    name: Playwright (mock, interception, KK preview, real FastAPI + PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: oqyai
+          POSTGRES_USER: oqyai
+          POSTGRES_PASSWORD: oqyai
+        ports:
+          - '55432:5432'
+        options: >-
+          --health-cmd "pg_isready -U oqyai -d oqyai"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      E2E_ADMIN_DATABASE_URL: postgresql://oqyai:oqyai@127.0.0.1:55432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.24"
+          cache-dependency-glob: apps/api/uv.lock
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: uv sync --project apps/api --locked
+      - run: npm ci --prefix apps/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Production builds with backend off (mock, real transport via interception, KK preview)
+        run: npm run e2e --prefix apps/web
+      - name: Real FastAPI + PostgreSQL + real-mode PWA on one origin
+        run: npm run e2e:fullstack --prefix apps/web
+
+  docker:
+    name: Docker image and Compose stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Start with RU v1, then test upgrading persistent guests to the release seeds.
+      OQYAI_SEED_PACKS: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build and start db + app
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Smoke test the running container
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:8000
+          # Capture bodies/headers first: `curl | grep -q` breaks the pipe under pipefail.
+          has() { case "$1" in *"$2"*) ;; *) echo "expected '$2' in: $1" >&2; exit 1 ;; esac; }
+          code() { curl -s -o /dev/null -w '%{http_code}' "$base$1"; }
+          headers() { curl -fsS -D - -o /dev/null "$base$1" | tr -d '\r' | tr '[:upper:]' '[:lower:]'; }
+
+          has "$(curl -fsS "$base/healthz")" '"status":"ok"'
+          has "$(curl -fsS "$base/readyz")" '"status":"ready"'
+          has "$(curl -fsS "$base/api/v1/demo/pack?language=ru")" '"pack_id":"reading-ru-demo"'
+          test "$(code '/api/v1/demo/pack?language=kk')" = 404
+          has "$(headers /learn)" 'content-type: text/html'
+          has "$(headers /sw.js)" 'cache-control: no-cache'
+          test "$(code /assets/missing.js)" = 404
+          test "$(code /api/v1/missing)" = 404
+          assets=$(docker compose exec -T app ls /app/apps/web/dist/assets)
+          case "$assets" in *mock-client*) echo "mock chunk shipped in the image" >&2; exit 1 ;; esac
+
+          guest=$(curl -fsS -X POST "$base/api/v1/guest" -H 'Content-Type: application/json' \
+            -d '{"pack_id":"reading-ru-demo","pack_version":1}')
+          token=$(printf '%s' "$guest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+          event='{"events":[{"attempt_id":"a0983861-c987-4207-a8fd-637347ef1231","sequence":1,"pack_id":"reading-ru-demo","pack_version":1,"task_id":"d-01","selected_option_id":"o-b","hint_used":false}]}'
+          for expected in accepted duplicate; do
+            receipt=$(curl -fsS -X POST "$base/api/v1/sync" -H "Authorization: Bearer $token" \
+              -H 'Content-Type: application/json' -d "$event")
+            has "$receipt" "\"status\":\"$expected\""
+          done
+          test "$(docker compose exec -T db psql -U oqyai -d oqyai -Atc 'SELECT count(*) FROM attempts')" = 1
+
+          # Restart keeps data and re-seeding is a no-op.
+          docker compose restart app
+          docker compose up -d --wait --wait-timeout 120 app
+          has "$(docker compose logs app)" 'Already published reading-ru-demo version 1.'
+          test "$(docker compose exec -T db psql -U oqyai -d oqyai -Atc 'SELECT count(*) FROM attempts')" = 1
+          # Upgrade the same persistent database from v1 to v2 via production seed.
+          OQYAI_SEED_PACKS=/app/content/packs/reading-ru-demo.v2.json docker compose up -d --force-recreate --wait --wait-timeout 120 app
+          pack=$(curl -fsS "$base/api/v1/demo/pack?language=ru")
+          printf '%s' "$pack" | python3 -c 'import json,sys; p=json.load(sys.stdin); assert p["pack_version"] == 2 and len(p["tasks"]) == 14'
+          guest2=$(curl -fsS -X POST "$base/api/v1/guest" -H 'Content-Type: application/json' -d '{"pack_id":"reading-ru-demo","pack_version":2}')
+          guest2_id=$(printf '%s' "$guest2" | python3 -c 'import json,sys; print(json.load(sys.stdin)["guest_id"])')
+          guest1_id=$(printf '%s' "$guest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["guest_id"])')
+          test "$(docker compose exec -T db psql -U oqyai -d oqyai -Atc "SELECT pack_version FROM guests WHERE guest_id='$guest1_id'")" = 1
+          test "$(docker compose exec -T db psql -U oqyai -d oqyai -Atc "SELECT pack_version FROM guests WHERE guest_id='$guest2_id'")" = 2
+          receipt=$(curl -fsS -X POST "$base/api/v1/sync" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$event")
+          has "$receipt" '"status":"duplicate"'
+          test "$(docker compose exec -T db psql -U oqyai -d oqyai -Atc 'SELECT count(*) FROM attempts')" = 1
+          # Not seeded explicitly => never published, whatever the review says.
+          test "$(code '/api/v1/demo/pack?language=kk')" = 404
+          echo 'RU v2 upgrade passed: 14 tasks, old guest v1, new guest v2, old retry duplicate'
+
+          # Kazakh through the production seed, in the state the repository is actually in.
+          kk_status=$(python3 -c 'import json; print(json.load(open("content/reviews/reading-kk-demo.v1.review.json")).get("status"))')
+          kk_seed=/app/content/packs/reading-ru-demo.v2.json,/app/content/packs/reading-kk-demo.v1.json
+          if [ "$kk_status" = approved ] || [ "$kk_status" = pilot_approved ]; then
+            OQYAI_SEED_PACKS=$kk_seed docker compose up -d --force-recreate --wait --wait-timeout 120 app
+            kk=$(curl -fsS "$base/api/v1/demo/pack?language=kk")
+            printf '%s' "$kk" | python3 -c 'import json,sys; p=json.load(sys.stdin); assert (p["pack_id"], p["language"], len(p["tasks"])) == ("reading-kk-demo", "kk", 12)'
+            KK_STATE=$kk_status ALLOW_HTTP=1 scripts/verify-release.sh "$base" 2
+            echo 'Kazakh seeded and served with 12 tasks'
+          else
+            # The backend gate must refuse and the container must not start serving.
+            if OQYAI_SEED_PACKS=$kk_seed docker compose up -d --force-recreate --wait --wait-timeout 60 app; then
+              echo "an unapproved Kazakh pack was accepted by the seed" >&2; exit 1
+            fi
+            has "$(docker compose logs app)" 'Refusing to publish: reading-kk-demo v1 is not approved for release'
+            docker compose up -d --force-recreate --wait --wait-timeout 120 app
+            test "$(code '/api/v1/demo/pack?language=kk')" = 404
+            echo 'Kazakh pending: the backend gate refused to seed the draft'
+          fi
+          echo "Docker smoke passed"
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop
+        if: always()
+        run: docker compose down -v
+
+  kk-states:
+    name: Kazakh review gate (${{ matrix.state }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The pilot uses committed content. Only the pending negative case uses a fixture.
+        state: [pending, pilot_approved]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: oqyai
+          POSTGRES_USER: oqyai
+          POSTGRES_PASSWORD: oqyai
+        ports:
+          - '55432:5432'
+        options: >-
+          --health-cmd "pg_isready -U oqyai -d oqyai"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      E2E_ADMIN_DATABASE_URL: postgresql://oqyai:oqyai@127.0.0.1:55432/postgres
+      KK_STATE: ${{ matrix.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.24"
+          cache-dependency-glob: apps/api/uv.lock
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: uv sync --project apps/api --locked
+      - run: npm ci --prefix apps/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Generate the unreviewed Kazakh fixture for the negative case
+        if: matrix.state == 'pending'
+        run: |
+          fixture="$RUNNER_TEMP/kk-content"
+          node scripts/kk-test-fixture.mjs "$fixture" "$KK_STATE"
+          {
+            echo "OQYAI_TEST_CONTENT_DIR=$fixture"
+            echo "KK_FIXTURE_PACK=$fixture/packs/reading-kk-demo.v1.json"
+          } >> "$GITHUB_ENV"
+      - name: Backend gate (pending) refuses to seed the draft before anything starts
+        if: matrix.state == 'pending'
+        run: |
+          psql "$E2E_ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 -q -c 'DROP DATABASE IF EXISTS kk_refuse' -c 'CREATE DATABASE kk_refuse'
+          set +e
+          out=$(cd apps/api && DATABASE_URL=postgresql://oqyai:oqyai@127.0.0.1:55432/kk_refuse \
+            OQYAI_SEED_PACKS="$KK_FIXTURE_PACK" PORT=4180 timeout 90 uv run --locked python -m app.serve 2>&1)
+          code=$?
+          set -e
+          echo "$out" | tail -3
+          test "$code" -eq 1                       # refused, not killed by the timeout
+          case "$out" in *"Refusing to publish: reading-kk-demo v1 is not approved for release"*) ;; *) echo "wrong refusal" >&2; exit 1 ;; esac
+          test "$(psql "postgresql://oqyai:oqyai@127.0.0.1:55432/kk_refuse" -Atc "SELECT count(*) FROM pack_versions WHERE language='kk'")" = 0
+      - name: Start the real stack (${{ matrix.state }} build, real-API PWA, one origin)
+        run: |
+          seed="$GITHUB_WORKSPACE/content/packs/reading-ru-demo.v2.json"
+          if [ "$KK_STATE" = pilot_approved ]; then seed="$seed,$GITHUB_WORKSPACE/content/packs/reading-kk-demo.v1.json"; fi
+          E2E_DB_NAME=kk_state_$KK_STATE E2E_PORT=4177 OQYAI_SEED_PACKS="$seed" \
+            nohup bash apps/web/e2e/fullstack/serve.sh > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 1 120); do curl -sf -o /dev/null http://127.0.0.1:4177/readyz && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/server.log"; exit 1
+      - name: verify-release.sh matches the state, and fails for the other one
+        run: |
+          ALLOW_HTTP=1 scripts/verify-release.sh http://127.0.0.1:4177 2
+          if [ "$KK_STATE" = pilot_approved ]; then other=pending; else other=pilot_approved; fi
+          if KK_STATE=$other ALLOW_HTTP=1 scripts/verify-release.sh http://127.0.0.1:4177 2; then
+            echo "verify-release.sh accepted the wrong Kazakh state ($other)" >&2; exit 1
+          fi
+      - name: Playwright against the running release (public project)
+        working-directory: apps/web
+        env:
+          E2E_PUBLIC_URL: http://localhost:4177
+        run: npx playwright test e2e/public/release.spec.ts --project public
+      - name: Stop the stack
+        if: always()
+        run: pkill -f "app.serve" || true
+      - name: Full-stack E2E with PostgreSQL assertions (bilingual in the pilot)
+        working-directory: apps/web
+        env:
+          E2E_DB_NAME: kk_state_e2e_${{ matrix.state }}
+        run: |
+          seed="$GITHUB_WORKSPACE/content/packs/reading-ru-demo.v2.json"
+          if [ "$KK_STATE" = pilot_approved ]; then seed="$seed,$GITHUB_WORKSPACE/content/packs/reading-kk-demo.v1.json"; fi
+          OQYAI_SEED_PACKS="$seed" npm run e2e:fullstack
+      - name: Server log on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/server.log" || true

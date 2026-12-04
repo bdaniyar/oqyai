@@ -122,6 +122,33 @@ paths:
           $ref: '#/components/responses/RateLimited'
         '503':
           $ref: '#/components/responses/TemporarilyUnavailable'
+  /api/v1/coach/recommendation:
+    post:
+      operationId: recommendForCoachDemo
+      summary: Get Gemini advice for a fixed synthetic profile
+      description: The request accepts only a built-in profile ID. Guest data is handled locally and this route takes no guest token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CoachDemoRequest'
+      responses:
+        '200':
+          description: Validated Gemini recommendation for the demonstration profile
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoachDemoResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
 components:
   securitySchemes:
     guestToken:
@@ -157,6 +184,10 @@ components:
       $ref: './schemas/wire.v1.schema.json#/$defs/SyncRequest'
     SyncReceipt:
       $ref: './schemas/wire.v1.schema.json#/$defs/SyncReceipt'
+    CoachDemoRequest:
+      $ref: './schemas/wire.v1.schema.json#/$defs/CoachDemoRequest'
+    CoachDemoResponse:
+      $ref: './schemas/wire.v1.schema.json#/$defs/CoachDemoResponse'
     ApiError:
       $ref: './schemas/wire.v1.schema.json#/$defs/ApiError'
   responses:

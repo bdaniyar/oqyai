@@ -1,1 +1,86 @@
 @import "tailwindcss";
+
+/* OqyAI visual identity: deep teal + steppe gold on warm paper, system rounded type (no web fonts). */
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-paper: #f6f3ec;
+  --color-ink: #13302d;
+  --color-oq-50: #ecfbf7;
+  --color-oq-100: #cdf3ea;
+  --color-oq-200: #9de6d6;
+  --color-oq-500: #149c8a;
+  --color-oq-600: #0d8172;
+  --color-oq-700: #0b675c;
+  --color-oq-800: #0b524a;
+  --color-oq-900: #0b3f39;
+  --color-sun-100: #fff3cf;
+  --color-sun-300: #ffd35c;
+  --color-sun-400: #f8bd2a;
+  --color-sun-600: #855a00;
+  --shadow-lift: 0 1px 0 rgb(19 48 45 / 0.06), 0 8px 24px -12px rgb(19 48 45 / 0.25);
+  --shadow-press: 0 4px 0 var(--color-oq-800);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Tactile primary buttons: a solid "ledge" that compresses on press. */
+.btn-ledge {
+  box-shadow: var(--shadow-press);
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    background-color 120ms ease;
+}
+.btn-ledge:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-oq-800);
+}
+.btn-ledge:disabled {
+  box-shadow: none;
+}
+
+/* Marker-style highlight for the supporting quote. */
+.quote-mark {
+  background: linear-gradient(transparent 12%, var(--color-sun-300) 12%, var(--color-sun-300) 88%, transparent 88%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+  .pop-in {
+    animation: none;
+  }
+  .btn-ledge,
+  .btn-ledge:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}

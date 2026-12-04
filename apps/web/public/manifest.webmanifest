@@ -1,0 +1,15 @@
+{
+  "name": "OqyAI — тренажёр чтения",
+  "short_name": "OqyAI",
+  "description": "Тренажёр функциональной грамотности в чтении для 7–9 классов. Работает без интернета.",
+  "lang": "ru",
+  "start_url": "/learn",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f4",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

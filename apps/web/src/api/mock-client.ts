@@ -1,84 +1,92 @@
 import demoPack from "../../../../contracts/fixtures/packs/reading-ru-demo.v1.json";
-import guest from "../../../../contracts/fixtures/guest/guest.v1.json";
-import lostAck from "../../../../contracts/fixtures/sync/lost-ack.v1.json";
+import kkPack from "../../../../content/packs/reading-kk-demo.v1.json";
 
-import type { ApiClient, ApiError, Pack, SyncReceipt, SyncRequest } from "./types";
+import { ApiResponseError, NetworkError, parseRetryAfter } from "./errors";
+import { MockServer, type MockFault, type MockRequest, type MockServerState } from "./mock-server";
+import type { ApiClient, Guest, Pack, SyncReceipt } from "./types";
+import { isApiError } from "./validate";
 
-export class ApiResponseError extends Error {
-  constructor(
-    public readonly status: number,
-    public readonly body: ApiError,
-  ) {
-    super(body.error.code);
+export const MOCK_STATE_KEY = "oqyai.mock-server.v1";
+
+export interface MockClientOptions {
+  server?: MockServer;
+  /** Simulated round-trip in ms. */
+  latencyMs?: number;
+  /** Returns false when the emulated network is down. */
+  isOnline?: () => boolean;
+}
+
+/** Control surface for Playwright and manual demos (mock mode only). */
+export interface MockControl {
+  enqueueFault(...faults: MockFault[]): void;
+  expireGuests(): void;
+  reset(): void;
+  state(): MockServerState;
+}
+
+function loadPersistedState(): MockServerState | undefined {
+  try {
+    const raw = globalThis.localStorage?.getItem(MOCK_STATE_KEY);
+    return raw ? (JSON.parse(raw) as MockServerState) : undefined;
+  } catch {
+    return undefined;
   }
 }
 
-type SyncExchange = {
-  request: SyncRequest;
-  receipt_lost: boolean;
-} & ({ status: 200; response: SyncReceipt } | { status: 409; response: ApiError });
-
-function matches(expecting: SyncRequest, actual: SyncRequest) {
-  return (
-    expecting.events.length === actual.events.length &&
-    expecting.events.every((expected, index) => {
-      const event = actual.events[index];
-      return (
-        event?.attempt_id === expected.attempt_id &&
-        event.sequence === expected.sequence &&
-        event.pack_id === expected.pack_id &&
-        event.pack_version === expected.pack_version &&
-        event.task_id === expected.task_id &&
-        event.selected_option_id === expected.selected_option_id &&
-        event.hint_used === expected.hint_used
-      );
-    })
-  );
+function persistState(state: MockServerState) {
+  try {
+    globalThis.localStorage?.setItem(MOCK_STATE_KEY, JSON.stringify(state));
+  } catch {
+    // Mock persistence is best-effort.
+  }
 }
 
-export function createMockClient(): ApiClient {
-  // Vitest validates the shared JSON against the same source used for the types.
-  const pack = demoPack as Pack;
-  const exchanges = lostAck.exchanges as SyncExchange[];
-  let nextExchange = 0;
+/** Server backed by localStorage so its commits survive page reloads (browser mock). */
+export function createPersistentMockServer(): MockServer {
+  return new MockServer({ packs: [demoPack as Pack, kkPack as Pack], state: loadPersistedState(), onChange: persistState, load: loadPersistedState });
+}
+
+export function createMockClient(options: MockClientOptions = {}): ApiClient & { control: MockControl } {
+  const server = options.server ?? new MockServer({ packs: [demoPack as Pack, kkPack as Pack] });
+  const latencyMs = options.latencyMs ?? 0;
+  const isOnline = options.isOnline ?? (() => true);
+
+  async function call(request: MockRequest, expected: number): Promise<unknown> {
+    if (latencyMs > 0) await new Promise((resolve) => setTimeout(resolve, latencyMs));
+    if (!isOnline()) throw new NetworkError("offline");
+    // Round-trip through JSON like a real HTTP exchange.
+    const response = server.handle({ ...request, body: request.body });
+    if (response.unreachable || response.lost) throw new NetworkError(response.lost ? "reply_lost" : "unreachable");
+    const body: unknown = JSON.parse(JSON.stringify(response.body));
+    if (response.status === expected) return body;
+    if (!isApiError(body)) throw new Error(`Mock returned an invalid error body for ${request.path}`);
+    throw new ApiResponseError(response.status, body, parseRetryAfter(response.headers["Retry-After"] ?? null));
+  }
 
   return {
+    mode: "mock",
     async getDemoPack(language) {
-      if (language !== pack.language) {
-        throw new ApiResponseError(404, { error: { code: "pack_unavailable" } });
-      }
-
-      return structuredClone(pack);
+      return (await call({ method: "GET", path: `/api/v1/demo/pack?language=${language}` }, 200)) as Pack;
     },
-
     async createGuest(request) {
-      if (request.pack_id !== pack.pack_id || request.pack_version !== pack.pack_version) {
-        throw new ApiResponseError(404, { error: { code: "pack_unavailable" } });
-      }
-
-      return structuredClone(guest);
+      return (await call({ method: "POST", path: "/api/v1/guest", body: JSON.stringify(request) }, 201)) as Guest;
     },
-
     async sync(accessToken, request) {
-      if (accessToken !== guest.access_token) {
-        throw new ApiResponseError(401, { error: { code: "guest_unauthorized" } });
-      }
-
-      const exchange = exchanges[nextExchange];
-      if (!exchange || !matches(exchange.request, request)) {
-        throw new Error("Запрос не соответствует следующему шагу mock-сценария синхронизации.");
-      }
-
-      nextExchange += 1;
-      if (exchange.receipt_lost) {
-        throw new TypeError("Mock: соединение прервано до получения подтверждения.");
-      }
-
-      if (exchange.status !== 200) {
-        throw new ApiResponseError(exchange.status, structuredClone(exchange.response));
-      }
-
-      return structuredClone(exchange.response);
+      return (await call(
+        {
+          method: "POST",
+          path: "/api/v1/sync",
+          headers: { authorization: `Bearer ${accessToken}` },
+          body: JSON.stringify(request),
+        },
+        200,
+      )) as SyncReceipt;
+    },
+    control: {
+      enqueueFault: (...faults) => server.enqueueFault(...faults),
+      expireGuests: () => server.expireGuests(),
+      reset: () => server.reset(),
+      state: () => server.snapshot(),
     },
   };
 }

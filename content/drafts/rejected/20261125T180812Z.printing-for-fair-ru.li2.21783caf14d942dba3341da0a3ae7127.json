@@ -1,0 +1,28 @@
+{
+  "rejected": true,
+  "reason": "unavailable: Gemini temporarily unavailable (HTTP 503)",
+  "exit_code": 4,
+  "request": {
+    "source_id": "printing-for-fair-ru",
+    "language": "ru",
+    "grade": 8,
+    "skill": "locate_information",
+    "difficulty": 2,
+    "title": "Где напечатать материалы к ярмарке",
+    "source_sha256": "f62624a4cb0e1e33ab95aeb706c35bab6312664d45cd6f817d7c41a517878938"
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "ai-draft-ru-v1",
+  "created_at": "2026-11-25T18:08:12Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "unavailable",
+      "latency_ms": 1053,
+      "detail": "Gemini temporarily unavailable (HTTP 503)"
+    }
+  ]
+}

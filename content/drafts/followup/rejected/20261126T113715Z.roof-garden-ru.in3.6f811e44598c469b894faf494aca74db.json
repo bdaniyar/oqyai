@@ -1,0 +1,74 @@
+{
+  "rejected": true,
+  "reason": "invalid draft: passage.text differs from the supplied source text",
+  "exit_code": 5,
+  "request": {
+    "source_id": "roof-garden-ru",
+    "language": "ru",
+    "grade": 9,
+    "skill": "inference",
+    "difficulty": 3,
+    "title": "Огород на крыше",
+    "source_sha256": "1fe5ca4484763823ed86235b0a6d9391713da764b0f7a52e6c4a2e438e994478"
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "ai-draft-ru-v2",
+  "created_at": "2026-11-26T11:37:15Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 5455,
+      "usage": {
+        "input_tokens": 767,
+        "output_tokens": 728,
+        "total_tokens": 1495
+      },
+      "request_id": "2RkIa8CeFpDdxs0P5o23kAg",
+      "stop_reason": "STOP",
+      "errors": [
+        "passage.text differs from the supplied source text"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 9991,
+      "usage": {
+        "input_tokens": 767,
+        "output_tokens": 715,
+        "total_tokens": 1482
+      },
+      "request_id": "3hkIa_30MP-WxN8Pq4mp-QY",
+      "stop_reason": "STOP",
+      "errors": [
+        "passage.text differs from the supplied source text"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 3,
+      "outcome": "invalid",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 2331,
+      "usage": {
+        "input_tokens": 767,
+        "output_tokens": 778,
+        "total_tokens": 1545
+      },
+      "request_id": "6BkIa_evMfjyvdIP8aekuQI",
+      "stop_reason": "STOP",
+      "errors": [
+        "passage.text differs from the supplied source text"
+      ],
+      "warnings": []
+    }
+  ]
+}

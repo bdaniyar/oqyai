@@ -1,0 +1,104 @@
+{
+  "tested_commit": "5e7334ae449db15a62bd1867be0d5ea21b0639e5",
+  "endpoint": "POST /api/v1/coach/recommendation",
+  "free_tier": {
+    "confirmed_in_ai_studio": true,
+    "local_key_matched_masked_project_key": true,
+    "quota_limits_for_model": {
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500
+    }
+  },
+  "runtime": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "max_calls": 2,
+    "timeout_seconds": 5.0,
+    "retries": 0,
+    "fallback": false,
+    "sdk_attempts": 1
+  },
+  "outbound_provider_calls": 2,
+  "validated_recommendations": 0,
+  "provider_error_detail_available": false,
+  "ai_studio_api_logging_enabled": false,
+  "scenarios": [
+    {
+      "profile_id": "inference_practice",
+      "started_at": "2026-11-26T22:43:32+05:00",
+      "expected_focus_skill": "inference",
+      "browser_request": {
+        "profile_id": "inference_practice"
+      },
+      "provider_payload": {
+        "language": "ru",
+        "grade_band": "7-9",
+        "focus_skill": "inference",
+        "skills": {
+          "locate_information": {
+            "observations": 3,
+            "evidence_score": 1.0,
+            "recommended_level": 3
+          },
+          "main_idea": {
+            "observations": 3,
+            "evidence_score": 0.833,
+            "recommended_level": 2
+          },
+          "inference": {
+            "observations": 4,
+            "evidence_score": 0.25,
+            "recommended_level": 1
+          }
+        }
+      },
+      "provider_request_used_structured_output_schema": true,
+      "learner_headers_forwarded": false,
+      "gemini_http_status": 400,
+      "gemini_response_header_latency_ms": 536,
+      "coach_endpoint_http_status": 503,
+      "recommendation_validation_reached": false,
+      "successful_recommendation_displayed": false,
+      "browser_capture_error": "response.json: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+    },
+    {
+      "profile_id": "information_practice",
+      "started_at": "2026-11-26T22:43:44+05:00",
+      "expected_focus_skill": "locate_information",
+      "browser_request": {
+        "profile_id": "information_practice"
+      },
+      "provider_payload": {
+        "language": "ru",
+        "grade_band": "7-9",
+        "focus_skill": "locate_information",
+        "skills": {
+          "locate_information": {
+            "observations": 4,
+            "evidence_score": 0.25,
+            "recommended_level": 1
+          },
+          "main_idea": {
+            "observations": 3,
+            "evidence_score": 0.833,
+            "recommended_level": 2
+          },
+          "inference": {
+            "observations": 3,
+            "evidence_score": 1.0,
+            "recommended_level": 3
+          }
+        }
+      },
+      "provider_request_used_structured_output_schema": true,
+      "learner_headers_forwarded": false,
+      "gemini_http_status": 400,
+      "gemini_response_header_latency_ms": 653,
+      "coach_endpoint_http_status": 503,
+      "recommendation_validation_reached": false,
+      "successful_recommendation_displayed": false,
+      "browser_capture_error": "response.json: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+    }
+  ]
+}

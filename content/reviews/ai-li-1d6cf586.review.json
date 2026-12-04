@@ -1,0 +1,56 @@
+{
+  "review_version": 1,
+  "task_id": "ai-li-1d6cf586",
+  "decision": "approved",
+  "reviewer": "bdaniyar",
+  "reviewed_at": "2026-11-26T11:46:45Z",
+  "draft_file": "content/drafts/followup/bus-route-repair-ru.li2.5e5ac559.editor-v1.json",
+  "draft_sha256": "1d6cf586820642e6c20700d2b3ec569260e310185808e1888f25683016a8acbe",
+  "edited_after_generation": true,
+  "checklist": {
+    "single_answer": true,
+    "distractors": true,
+    "skill_difficulty": true,
+    "hint_explanation": true,
+    "evidence": true,
+    "age_language": true,
+    "source_rights": true
+  },
+  "notes": "Капитан bdaniyar подтвердил в рабочем чате 2026-11-26: «Я прочитал и одобряю все четыре редакторские версии заданий RU v2». Явное решение внесено через CLI для редакций коммита de60ca2cbec1491ca402cfa09291ca436c47b60a.",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "live": true,
+    "prompt_version": "ai-draft-ru-v2",
+    "generated_at": "2026-11-26T11:37:21Z",
+    "latency_ms": 2059,
+    "usage": {
+      "input_tokens": 757,
+      "output_tokens": 720,
+      "total_tokens": 1477
+    },
+    "request_id": "7xkIa7ygN_-M7M8Pg4mKuA8",
+    "source_id": "bus-route-repair-ru",
+    "source_kind": "original",
+    "source_reference": "Оригинальный текст команды OqyAI (428a). Черновик текста подготовлен с помощью ИИ-ассистента 25.11.2026; оригинальность и редактуру подтверждает редактор при одобрении.",
+    "editorial_revision": {
+      "revision_version": 1,
+      "approval_status": "pending",
+      "original_file": "content/drafts/followup/bus-route-repair-ru.li2.5e5ac559.json",
+      "original_file_sha256": "e5fa69e38b0da718f228cbb2f6cafdb5ca37fb38ba1fd092f64bb862d083b877",
+      "original_draft_sha256": "5e5ac55987ce156135d5b8d810b93bbde8a61b9e37ef4809b165f39224faf42f",
+      "revised_draft_sha256": "1d6cf586820642e6c20700d2b3ec569260e310185808e1888f25683016a8acbe",
+      "changes": [
+        "Вместо повторной проверки времени ожидания ученик ищет дату начала временного маршрута и время начала движения в будни.",
+        "Варианты комбинируют даты и часы из объявления. Каждое сочетание требует сверить два факта.",
+        "Доказательная цитата включает период ремонта, временный маршрут и часы работы.",
+        "Позиция правильного варианта изменена, чтобы в подборке не повторялся один и тот же порядок ответов."
+      ]
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "manifest_version": 1,
+  "pack_id": "reading-ru-demo",
+  "pack_version": 2,
+  "language": "ru",
+  "pack_file": "content/packs/reading-ru-demo.v2.json",
+  "pack_sha256": "6a1443118203562f15ff965ff340d03861e49990b69b4e957fc43ffdb9e17d35",
+  "pack_bytes": 28919,
+  "task_count": 14,
+  "base": {
+    "pack_file": "contracts/fixtures/packs/reading-ru-demo.v1.json",
+    "pack_version": 1,
+    "pack_sha256": "d48d9e6783597fdf871d7bb0fc938db806bb024bd65f7e7bd7b4ca971762e456"
+  },
+  "published_at": "2026-11-26T11:46:55Z",
+  "test_provider_allowed": false,
+  "ai_tasks": [
+    {
+      "task_id": "ai-in-6307696e",
+      "skill": "inference",
+      "difficulty": 1,
+      "review_file": "content/reviews/ai-in-6307696e.review.json",
+      "draft_file": "content/drafts/bus-route-repair-ru.in1.f5bb5149.editor-v1.json",
+      "draft_sha256": "6307696ea51d887540b1b3e742b1bf4ad9f201c31662822668b07e1c4cda5539",
+      "edited_after_generation": true,
+      "reviewer": "bdaniyar",
+      "reviewed_at": "2026-11-26T11:46:45Z",
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "live": true,
+        "prompt_version": "ai-draft-ru-v1",
+        "generated_at": "2026-11-25T18:08:09Z",
+        "latency_ms": 2224,
+        "usage": {
+          "input_tokens": 686,
+          "output_tokens": 632,
+          "total_tokens": 1318
+        },
+        "request_id": "ByQHa6KZFYCtkdUPopOn-A0",
+        "source_id": "bus-route-repair-ru",
+        "source_kind": "original",
+        "source_reference": "Оригинальный текст команды OqyAI (428a). Черновик текста подготовлен с помощью ИИ-ассистента 25.11.2026; оригинальность и редактуру подтверждает редактор при одобрении.",
+        "editorial_revision": {
+          "revision_version": 1,
+          "approval_status": "pending",
+          "original_file": "content/drafts/bus-route-repair-ru.in1.f5bb5149.json",
+          "original_file_sha256": "994c0fbd44ff073d893878513c4f2b881eb4fb70d6898606d7965ae7b223665e",
+          "original_draft_sha256": "f5bb5149e8744eb1785b399a1079c215b3c994dedc52d8f162b83849bbf04e8d",
+          "revised_draft_sha256": "6307696ea51d887540b1b3e742b1bf4ad9f201c31662822668b07e1c4cda5539",
+          "changes": [
+            "Заменён вопрос о названной причине на выбор плана поездки, для которого нужно связать три факта объявления.",
+            "Переписаны четыре плана. Каждый неверный план нарушает одно условие маршрута, интервала или запаса времени.",
+            "Подсказка направляет к трём фрагментам. Доказательная цитата охватывает оба изменения и рекомендацию пассажирам."
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "ai-li-1d6cf586",
+      "skill": "locate_information",
+      "difficulty": 2,
+      "review_file": "content/reviews/ai-li-1d6cf586.review.json",
+      "draft_file": "content/drafts/followup/bus-route-repair-ru.li2.5e5ac559.editor-v1.json",
+      "draft_sha256": "1d6cf586820642e6c20700d2b3ec569260e310185808e1888f25683016a8acbe",
+      "edited_after_generation": true,
+      "reviewer": "bdaniyar",
+      "reviewed_at": "2026-11-26T11:46:45Z",
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "live": true,
+        "prompt_version": "ai-draft-ru-v2",
+        "generated_at": "2026-11-26T11:37:21Z",
+        "latency_ms": 2059,
+        "usage": {
+          "input_tokens": 757,
+          "output_tokens": 720,
+          "total_tokens": 1477
+        },
+        "request_id": "7xkIa7ygN_-M7M8Pg4mKuA8",
+        "source_id": "bus-route-repair-ru",
+        "source_kind": "original",
+        "source_reference": "Оригинальный текст команды OqyAI (428a). Черновик текста подготовлен с помощью ИИ-ассистента 25.11.2026; оригинальность и редактуру подтверждает редактор при одобрении.",
+        "editorial_revision": {
+          "revision_version": 1,
+          "approval_status": "pending",
+          "original_file": "content/drafts/followup/bus-route-repair-ru.li2.5e5ac559.json",
+          "original_file_sha256": "e5fa69e38b0da718f228cbb2f6cafdb5ca37fb38ba1fd092f64bb862d083b877",
+          "original_draft_sha256": "5e5ac55987ce156135d5b8d810b93bbde8a61b9e37ef4809b165f39224faf42f",
+          "revised_draft_sha256": "1d6cf586820642e6c20700d2b3ec569260e310185808e1888f25683016a8acbe",
+          "changes": [
+            "Вместо повторной проверки времени ожидания ученик ищет дату начала временного маршрута и время начала движения в будни.",
+            "Варианты комбинируют даты и часы из объявления. Каждое сочетание требует сверить два факта.",
+            "Доказательная цитата включает период ремонта, временный маршрут и часы работы.",
+            "Позиция правильного варианта изменена, чтобы в подборке не повторялся один и тот же порядок ответов."
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "ai-in-a4f63337",
+      "skill": "inference",
+      "difficulty": 2,
+      "review_file": "content/reviews/ai-in-a4f63337.review.json",
+      "draft_file": "content/drafts/followup/reading-club-ru.in2.cb632881.editor-v1.json",
+      "draft_sha256": "a4f63337997184df749453d8a1e1ac33bed21e373d675701482ed59d1536296d",
+      "edited_after_generation": true,
+      "reviewer": "bdaniyar",
+      "reviewed_at": "2026-11-26T11:46:45Z",
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "live": true,
+        "prompt_version": "ai-draft-ru-v2",
+        "generated_at": "2026-11-26T11:37:19Z",
+        "latency_ms": 2430,
+        "usage": {
+          "input_tokens": 766,
+          "output_tokens": 758,
+          "total_tokens": 1524
+        },
+        "request_id": "7RkIa-SzHKSIxN8P_MGIwQU",
+        "source_id": "reading-club-ru",
+        "source_kind": "original",
+        "source_reference": "Оригинальный текст команды OqyAI (428a). Черновик текста подготовлен с помощью ИИ-ассистента 25.11.2026; оригинальность и редактуру подтверждает редактор при одобрении.",
+        "editorial_revision": {
+          "revision_version": 1,
+          "approval_status": "pending",
+          "original_file": "content/drafts/followup/reading-club-ru.in2.cb632881.json",
+          "original_file_sha256": "743429e52b3d84ed10f49388e669eb65b225fb792db254af992f8a0a3a22f72d",
+          "original_draft_sha256": "cb63288143a71266cc9694f225886ce2a68441b28aed2159f8ad37a2e55a41ad",
+          "revised_draft_sha256": "a4f63337997184df749453d8a1e1ac33bed21e373d675701482ed59d1536296d",
+          "changes": [
+            "Вопрос на вывод касается того, зачем клубу правило дискуссии, и проверяет другую мысль, чем вопрос о сюжете в целом.",
+            "Дистракторы предлагают возможные, но неподходящие цели правила: короткий спор, общее мнение или порядок чтения.",
+            "Доказательная цитата включает спор о героях и формулировку правила.",
+            "Позиция правильного варианта изменена, чтобы в подборке не повторялся один и тот же порядок ответов.",
+            "Подсказка предлагает сопоставить две части правила, сохраняя сам вывод за учеником."
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "ai-mi-158d9c7b",
+      "skill": "main_idea",
+      "difficulty": 2,
+      "review_file": "content/reviews/ai-mi-158d9c7b.review.json",
+      "draft_file": "content/drafts/reading-club-ru.mi2.c4afa1f8.editor-v1.json",
+      "draft_sha256": "158d9c7b456b081ca99997b5ea8b3dd418cf5c700e49c3dfbae58880c784d167",
+      "edited_after_generation": true,
+      "reviewer": "bdaniyar",
+      "reviewed_at": "2026-11-26T11:46:45Z",
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "live": true,
+        "prompt_version": "ai-draft-ru-v1",
+        "generated_at": "2026-11-25T18:07:13Z",
+        "latency_ms": 2513,
+        "usage": {
+          "input_tokens": 697,
+          "output_tokens": 711,
+          "total_tokens": 1408
+        },
+        "request_id": "zyMHa7bQIaGc28oPutDJoAg",
+        "source_id": "reading-club-ru",
+        "source_kind": "original",
+        "source_reference": "Оригинальный текст команды OqyAI (428a). Черновик текста подготовлен с помощью ИИ-ассистента 25.11.2026; оригинальность и редактуру подтверждает редактор при одобрении.",
+        "editorial_revision": {
+          "revision_version": 1,
+          "approval_status": "pending",
+          "original_file": "content/drafts/reading-club-ru.mi2.c4afa1f8.json",
+          "original_file_sha256": "1428679d11d621568a30027b4be04a62e8e5763dd273c011040b6f7fea82ab1f",
+          "original_draft_sha256": "c4afa1f8e4958e29800def2c076d6a001fdb84b46e1ec10e346095b4c094da37",
+          "revised_draft_sha256": "158d9c7b456b081ca99997b5ea8b3dd418cf5c700e49c3dfbae58880c784d167",
+          "changes": [
+            "Главная мысль уточнена как превращение инициативы ученицы в регулярную встречу и обсуждение книг.",
+            "Дистракторы построены на реальных деталях сюжета, но меняют причину, момент начала или цель клуба.",
+            "Доказательная цитата расширена от инициативы Айгерим до последней реплики о роли разговора после чтения.",
+            "Позиция правильного варианта изменена, чтобы в подборке не повторялся один и тот же порядок ответов."
+          ]
+        }
+      }
+    }
+  ]
+}

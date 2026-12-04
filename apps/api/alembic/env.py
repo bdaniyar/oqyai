@@ -5,7 +5,7 @@ from alembic import context
 from sqlalchemy import Connection, pool
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.db.base import Base
+from app.db.models import Base
 
 
 def database_url() -> str:

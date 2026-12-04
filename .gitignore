@@ -1,5 +1,35 @@
-# Byte-compiled / optimized / DLL files
+# секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+npm-debug.log*
+
+# Мобильная разработка
+.dart_tool/
+.gradle/
+Pods/
+
+# IDE и система
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Дополнительные правила OqyAI
+# Byte-compiled / optimized / DLL files
 *.py[codz]
 *$py.class
 
@@ -8,9 +38,7 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
@@ -49,7 +77,6 @@ coverage.xml
 *.py.cover
 *.lcov
 .hypothesis/
-.pytest_cache/
 cover/
 
 # Translations
@@ -150,19 +177,16 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
 .envrc
 .env.local
 .env.*.local
 .venv
 env/
-venv/
 ENV/
 env.bak/
 venv.bak/
 
 # Web
-node_modules/
 coverage/
 playwright-report/
 test-results/

@@ -1,0 +1,42 @@
+{
+  "plan_version": 1,
+  "language": "ru",
+  "grade": 8,
+  "note": "Second live run. Six new tasks supplement the two earlier editorial revisions.",
+  "items": [
+    {
+      "source_id": "printing-for-fair-ru",
+      "skill": "inference",
+      "difficulty": 3,
+      "grade": 9
+    },
+    {
+      "source_id": "roof-garden-ru",
+      "skill": "inference",
+      "difficulty": 3,
+      "grade": 9
+    },
+    {
+      "source_id": "reading-club-ru",
+      "skill": "inference",
+      "difficulty": 2
+    },
+    {
+      "source_id": "bus-route-repair-ru",
+      "skill": "locate_information",
+      "difficulty": 2,
+      "grade": 7
+    },
+    {
+      "source_id": "roof-garden-ru",
+      "skill": "main_idea",
+      "difficulty": 2,
+      "grade": 7
+    },
+    {
+      "source_id": "printing-for-fair-ru",
+      "skill": "locate_information",
+      "difficulty": 2
+    }
+  ]
+}
